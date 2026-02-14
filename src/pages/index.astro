@@ -1,0 +1,29 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const recipes = await getCollection("recipes");
+---
+
+<Base title="Cookbook">
+  <h1>Cookbook</h1>
+  <p>A collection of recipes.</p>
+  <hr />
+  <ul style="list-style: none; padding: 0;">
+    {
+      recipes.map((recipe) => (
+        <li style="margin-bottom: 1.5rem;">
+          <a href={`${import.meta.env.BASE_URL}recipes/${recipe.id}/`}>
+            <strong>{recipe.data.title}</strong>
+          </a>
+          <br />
+          <small style="color: #555;">
+            {recipe.data.difficulty} · {recipe.data.totalTime}
+          </small>
+          <br />
+          <span style="font-size: 0.95rem;">{recipe.data.description}</span>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

@@ -1,0 +1,148 @@
+---
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #1a1a1a;
+        background: #fafafa;
+      }
+
+      body {
+        max-width: 65ch;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+      }
+
+      a {
+        color: #1a6b47;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+        margin-top: 2rem;
+        margin-bottom: 0.75rem;
+        border-bottom: 1px solid #e0e0e0;
+        padding-bottom: 0.3rem;
+      }
+
+      h3 {
+        font-size: 1.05rem;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        margin-bottom: 0.75rem;
+      }
+
+      hr {
+        border: none;
+        border-top: 1px solid #e0e0e0;
+        margin: 1.5rem 0;
+      }
+
+      ul,
+      ol {
+        padding-left: 1.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      li {
+        margin-bottom: 0.3rem;
+      }
+
+      /* Checkbox list styling */
+      ul:has(input[type="checkbox"]) {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      ul:has(input[type="checkbox"]) li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+      }
+
+      input[type="checkbox"] {
+        accent-color: #1a6b47;
+        flex-shrink: 0;
+      }
+
+      /* Parallel step callouts */
+      blockquote {
+        background: #f0f7f4;
+        border-left: 3px solid #1a6b47;
+        padding: 0.75rem 1rem;
+        margin: 1rem 0;
+        border-radius: 0 4px 4px 0;
+      }
+
+      blockquote p {
+        margin-bottom: 0;
+      }
+
+      .site-header {
+        margin-bottom: 2rem;
+      }
+
+      .site-header a {
+        color: inherit;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .recipe-meta {
+        display: flex;
+        gap: 1.5rem;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        color: #555;
+        margin-bottom: 1.5rem;
+      }
+
+      .recipe-meta span {
+        display: flex;
+        align-items: center;
+        gap: 0.3rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href={`${import.meta.env.BASE_URL}`}>📖 Cookbook</a>
+    </header>
+    <slot />
+  </body>
+</html>
